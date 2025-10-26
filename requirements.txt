@@ -1,0 +1,9 @@
+# Python dependencies for Content Fabric
+# Install with: pip3 install -r requirements.txt
+
+# Document conversion (for .docx to .txt conversion)
+python-docx==0.8.11
+
+# Additional utilities
+pathlib2==2.3.7
+chardet==5.2.0

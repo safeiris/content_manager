@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фабрика контента - Платформа генерации текстов на базе AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="app-title">Фабрика контента</h1>
+                    <p class="app-subtitle">Платформа генерации текстов на базе AI</p>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="current-user">dmitriy</span>
+                        <button class="logout-btn" onclick="logout()" type="button">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="new-request">Новый запрос</button>
+            <button class="nav-tab" data-tab="generated">Сгенерированные материалы</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Column: Parameters -->
+            <div class="left-column">
+                <div class="parameters-section">
+                    <h2>Параметры текста</h2>
+                    
+                    <div class="form-group">
+                        <label for="topic">Тематика</label>
+                        <select id="topic" name="topic">
+                            <option value="probankir">Probankir.ru</option>
+                            <option value="style2">Стиль2</option>
+                            <option value="style3">Стиль3</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="source">Источник стиля</label>
+                        <select id="source" name="source">
+                            <option value="sravni">Sravni.ru</option>
+                            <option value="tinkoff">Tinkoff.ru</option>
+                            <option value="sberbank">Sberbank.ru</option>
+                            <option value="alfabank">Alfabank.ru</option>
+                            <option value="vtb">VTB.ru</option>
+                        </select>
+                        <small>Выберите источник, чей стиль использовать как пример</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="style-intensity">Степень использования стиля</label>
+                        <div class="slider-container">
+                            <input type="range" id="style-intensity" name="style-intensity" min="0" max="100" value="70" class="style-slider">
+                            <div class="slider-value">
+                                <span id="style-intensity-value">70%</span>
+                            </div>
+                        </div>
+                        <small>Насколько сильно использовать стиль выбранного источника (0% - не использовать, 100% - полностью копировать стиль)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Название</label>
+                        <input type="text" id="title" name="title" placeholder="Например, «Гид по дебетовым картам 2024»">
+                        <small>Оставьте пустым, чтобы взять название из профиля.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goal">Цель</label>
+                        <input type="text" id="goal" name="goal" placeholder="Например, объяснить преимущества продукта и увеличить заявки">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="audience">Аудитория</label>
+                        <input type="text" id="audience" name="audience" placeholder="Например, пользователи, выбирающие первую дебетовую карту">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tone">Тон</label>
+                        <select id="tone" name="tone">
+                            <option value="expert">Экспертный</option>
+                            <option value="friendly" selected>Дружелюбный</option>
+                            <option value="strict">Строгий</option>
+                            <option value="professional">Профессиональный</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="char-count">Количество знаков</label>
+                        <input type="text" id="char-count" name="char-count" value="3500-6000" placeholder="3500-6000">
+                        <small>Укажите диапазон символов (например: 3500-6000, 2000-4000, 5000-8000)</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="structure-preset">Пресет структуры</label>
+                        <select id="structure-preset" name="structure-preset">
+                            <option value="seo-article">SEO-статья</option>
+                            <option value="blog-post">Блог-пост</option>
+                            <option value="newsletter">Новостная рассылка</option>
+                            <option value="guide">Руководство</option>
+                        </select>
+                        <small>Выберите заготовку или отредактируйте структуру вручную ниже.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="material-structure">Структура материала</label>
+                        <textarea id="material-structure" name="material-structure" rows="6">Заголовок и вводная
+Ключевые выгоды
+Пошаговый план
+FAQ
+СТА</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keywords">Ключевые слова</label>
+                        <textarea id="keywords" name="keywords" rows="4" placeholder="Каждое ключевое слово или фраза с новой строки"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Режим вхождений</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="inclusion-mode" value="strict">
+                                <span class="radio-text">Строгое — точные вхождения</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="inclusion-mode" value="soft">
+                                <span class="radio-text">Мягкое — допускает формы и синонимы</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="inclusion-mode" value="anti-spam" checked>
+                                <span class="radio-text">Антипереспам — следим за частотой</span>
+                            </label>
+                        </div>
+                        <small>Можно оставить пустым — ключевые слова не будут добавлены.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="include-faq" name="include-faq" checked>
+                            <span class="checkbox-text">Включить FAQ секцию</span>
+                        </label>
+                        <small>Добавит раздел с часто задаваемыми вопросами и ответами</small>
+                    </div>
+
+
+
+                    <button type="submit" class="generate-btn" id="generateBtn">
+                        <span class="btn-text">Создать контент</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span>
+                            Генерирую...
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Result -->
+            <div class="right-column">
+                <div class="result-section">
+                    <h3>Результат</h3>
+                    <div id="result-content" class="result-content">
+                        <p class="placeholder">Результат генерации появится здесь</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Generated Materials Tab Content -->
+        <div id="generated-tab" class="tab-content" style="display: none;">
+            <div class="generated-materials">
+                <h2>Сгенерированные материалы</h2>
+                <div id="last-preview" class="content-preview">
+                    <p class="placeholder">Нет сгенерированных материалов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
